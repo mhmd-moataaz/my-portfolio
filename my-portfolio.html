@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Moataz | IT Engineering &amp; Cybersecurity Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #070b11;
+      --bg-secondary: #0d131d;
+      --bg-card: #111827;
+      --border-color: #1e293b;
+      --accent: #00f5d4;
+      --accent-glow: rgba(0, 245, 212, 0.25);
+      --accent-secondary: #38bdf8;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      background-image: 
+        linear-gradient(to right, rgba(30, 41, 59, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.22) 1px, transparent 1px);
+      background-size: 40px 40px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Cursor Follower Spotlight */
+    .cursor-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(0, 245, 212, 0.08) 0%, rgba(56, 189, 248, 0.03) 40%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    code, pre, .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 17, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .logo:hover {
+      transform: translateX(3px);
+    }
+
+    .logo-badge {
+      background: rgba(0, 245, 212, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(0, 245, 212, 0.3);
+      padding: 0.2rem 0.45rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      transition: all 0.25s ease;
+    }
+
+    .logo:hover .logo-badge {
+      background: var(--accent);
+      color: #041014;
+      box-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.25rem 0;
+      transition: color 0.25s ease, transform 0.25s ease;
+      display: inline-block;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+      border-radius: 2px;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .terminal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .terminal-pill:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 18px var(--accent-glow);
+      transform: translateY(-2px);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+      text-shadow: 0 0 28px var(--accent-glow);
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.3s ease;
+    }
+
+    .hero h1 span:hover {
+      transform: scale(1.02);
+      text-shadow: 0 0 38px rgba(0, 245, 212, 0.55);
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 580px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Interactive Magnetic & Glowing Buttons */
+    .btn-primary, .btn-secondary {
+      position: relative;
+      overflow: hidden;
+      font-weight: 700;
+      padding: 0.85rem 1.7rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #041014;
+      box-shadow: 0 0 24px var(--accent-glow);
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 8px 34px rgba(0, 245, 212, 0.5);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 8px 25px rgba(0, 245, 212, 0.15);
+    }
+
+    /* Interactive 3D Tilt & Spotlight Cards */
+    .interactive-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .interactive-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(0, 245, 212, 0.13),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .interactive-card:hover::before {
+      opacity: 1;
+    }
+
+    .interactive-card:hover {
+      border-color: rgba(0, 245, 212, 0.55);
+      box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.65), 0 0 22px rgba(0, 245, 212, 0.12);
+    }
+
+    /* Terminal Window */
+    .terminal-card {
+      background: #0a0f18;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .terminal-header {
+      background: #111827;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-color);
+      position: relative;
+      z-index: 2;
+    }
+
+    .dots {
+      display: flex;
+      gap: 0.45rem;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .terminal-card:hover .dot {
+      transform: scale(1.15);
+      filter: brightness(1.2);
+    }
+
+    .dot.red { background: #ef4444; }
+    .dot.yellow { background: #f59e0b; }
+    .dot.green { background: #10b981; }
+
+    .terminal-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .terminal-body {
+      padding: 1.35rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      line-height: 1.7;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cmd-line {
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .json-key { color: #38bdf8; }
+    .json-str { color: #a7f3d0; }
+    .json-brace { color: #94a3b8; }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .skill-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Pop & Glow Skill Tags */
+    .tag {
+      background: rgba(30, 41, 59, 0.75);
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      cursor: default;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tag:hover {
+      transform: translateY(-3px) scale(1.06);
+      background: rgba(0, 245, 212, 0.14);
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(0, 245, 212, 0.25);
+    }
+
+    /* Projects */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 0.5rem 1.05rem;
+      border-radius: 9px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(0, 245, 212, 0.12);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 4px 15px rgba(0, 245, 212, 0.18);
+    }
+
+    .filter-btn.active {
+      background: rgba(0, 245, 212, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.2);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-card > div {
+      position: relative;
+      z-index: 2;
+    }
+
+    .project-category {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      display: inline-block;
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.7rem;
+      transition: color 0.25s ease;
+    }
+
+    .project-card:hover h3 {
+      color: var(--accent);
+    }
+
+    .project-card p {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      margin-bottom: 1.3rem;
+    }
+
+    /* Education */
+    .edu-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.8rem;
+    }
+
+    .edu-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .edu-header h3 {
+      font-size: 1.2rem;
+    }
+
+    .edu-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    .edu-sub {
+      color: var(--accent-secondary);
+      font-weight: 500;
+      margin-bottom: 0.7rem;
+    }
+
+    .edu-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .contact-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.4rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      cursor: pointer;
+    }
+
+    .contact-card > span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .contact-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+
+    .contact-value {
+      font-weight: 600;
+      font-size: 0.98rem;
+      word-break: break-all;
+      transition: color 0.25s ease;
+    }
+
+    .contact-card:hover .contact-value {
+      color: var(--accent);
+    }
+
+    .copy-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+
+    .contact-card:hover .copy-hint {
+      color: var(--text-secondary);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border-color);
+      padding: 2rem 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 3.5rem;
+      }
+      .nav-links {
+        display: none;
+      }
+      .cursor-glow {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Mouse Spotlight -->
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-badge">&gt;_</span>
+        <span>root@moataz:~$</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <main class="container">
+    <section id="about" class="hero">
+      <div>
+        <div class="terminal-pill">~/portfolio $ whoami</div>
+        <h1>Hi, I'm <span>Mohamed Moataz</span></h1>
+        <p class="hero-subtitle">IT Engineering Student | Cybersecurity &amp; Embedded Systems Enthusiast</p>
+        <p class="hero-desc">
+          Second-year Information Technology Engineering undergraduate passionate about securing digital infrastructure, programming bare-metal microcontrollers, and building resilient software tools from the kernel up.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary magnetic-btn">View Projects &rarr;</a>
+          <a href="#contact" class="btn-secondary magnetic-btn">Contact Me</a>
+        </div>
+      </div>
+
+      <!-- Terminal Card -->
+      <div class="terminal-card interactive-card">
+        <div class="terminal-header">
+          <div class="dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">neofetch --sys-profile</span>
+          <span style="width: 36px;"></span>
+        </div>
+        <div class="terminal-body">
+          <div class="cmd-line">&rarr; ~ cat /etc/engineer-specs.json</div>
+          <div><span class="json-brace">{</span></div>
+          <div>&nbsp;&nbsp;<span class="json-key">"name"</span>: <span class="json-str">"Mohamed Moataz"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="json-key">"role"</span>: <span class="json-str">"2nd-Year IT Engineering Student"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="json-key">"institution"</span>: <span class="json-str">"BATU"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="json-key">"location"</span>: <span class="json-str">"Alexandria, Egypt"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="json-key">"focus"</span>: [</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="json-str">"Cybersecurity &amp; Pentesting"</span>,</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="json-str">"Embedded Systems &amp; IoT"</span>,</div>
+          <div>&nbsp;&nbsp;&nbsp;&nbsp;<span class="json-str">"Linux &amp; Systems Programming"</span></div>
+          <div>&nbsp;&nbsp;<span class="json-key">]</span>,</div>
+          <div>&nbsp;&nbsp;<span class="json-key">"status"</span>: <span class="json-str">"Open to Internships &amp; Collabs"</span></div>
+          <div><span class="json-brace">}</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-header">
+        <span class="section-tag">// 01. TECHNICAL ARSENAL</span>
+        <h2 class="section-title">Core Skills &amp; Technologies</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card interactive-card">
+          <h3>Cybersecurity &amp; Networking</h3>
+          <div class="tags">
+            <span class="tag">Kali Linux</span>
+            <span class="tag">Penetration Testing</span>
+            <span class="tag">Cryptography</span>
+            <span class="tag">Network Analysis</span>
+            <span class="tag">Security+ Concepts</span>
+          </div>
+        </div>
+        <div class="skill-card interactive-card">
+          <h3>Embedded Systems &amp; IoT</h3>
+          <div class="tags">
+            <span class="tag">ESP32</span>
+            <span class="tag">Arduino</span>
+            <span class="tag">Raspberry Pi</span>
+            <span class="tag">Sensors (DHT11 / LDR)</span>
+            <span class="tag">Hardware Interfacing</span>
+          </div>
+        </div>
+        <div class="skill-card interactive-card">
+          <h3>Programming &amp; Scripting</h3>
+          <div class="tags">
+            <span class="tag">C</span>
+            <span class="tag">Python</span>
+            <span class="tag">Bash Scripting</span>
+            <span class="tag">HTML / CSS / JS</span>
+            <span class="tag">Git &amp; GitHub</span>
+          </div>
+        </div>
+        <div class="skill-card interactive-card">
+          <h3>Systems &amp; Virtualization</h3>
+          <div class="tags">
+            <span class="tag">Ubuntu / Linux</span>
+            <span class="tag">VMware Workstation</span>
+            <span class="tag">GitHub Codespaces</span>
+            <span class="tag">Windows Internals</span>
+            <span class="tag">CLI Tooling</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-header">
+        <span class="section-tag">// 02. FEATURED WORK</span>
+        <h2 class="section-title">Engineering &amp; Security Projects</h2>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="cyber">Cybersecurity</button>
+        <button class="filter-btn" data-filter="iot">IoT &amp; Hardware</button>
+        <button class="filter-btn" data-filter="systems">AI &amp; Systems</button>
+      </div>
+
+      <div class="projects-grid">
+        <div class="project-card interactive-card" data-category="cyber">
+          <div>
+            <span class="project-category">CYBERSECURITY // EDUCATION</span>
+            <h3>Gamified Cybersecurity Awareness Platform</h3>
+            <p>Interactive scam-detection and digital safety learning game built for youth, simulating phishing, social engineering, and password hygiene scenarios.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Security Awareness</span>
+            <span class="tag">Web App</span>
+            <span class="tag">Team Project</span>
+          </div>
+        </div>
+
+        <div class="project-card interactive-card" data-category="iot">
+          <div>
+            <span class="project-category">IOT &amp; ROBOTICS // HARDWARE</span>
+            <h3>Mini ROV Underwater Robotics Prototype</h3>
+            <p>Designed a tethered remotely operated underwater vehicle architecture powered by Raspberry Pi, thruster motor controllers, and Python telemetry control.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Raspberry Pi</span>
+            <span class="tag">Python</span>
+            <span class="tag">Embedded Control</span>
+          </div>
+        </div>
+
+        <div class="project-card interactive-card" data-category="iot">
+          <div>
+            <span class="project-category">EMBEDDED SYSTEMS // SENSORS</span>
+            <h3>Smart Environmental Monitor (ESP32)</h3>
+            <p>Real-time microcontroller telemetry node interfacing DHT11 temperature/humidity sensors and LDR light modules using C/C++ firmware.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">ESP32</span>
+            <span class="tag">C / Arduino</span>
+            <span class="tag">IoT Sensors</span>
+          </div>
+        </div>
+
+        <div class="project-card interactive-card" data-category="systems">
+          <div>
+            <span class="project-category">AI &amp; CLOUD SYSTEMS</span>
+            <h3>MedGemma Cloud Inference &amp; Cloud Linux Lab</h3>
+            <p>Deployed Google MedGemma 1.5 on T4 GPU instances for medical NLP evaluation, alongside a containerized Ubuntu XFCE + noVNC lab in GitHub Codespaces.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Linux / noVNC</span>
+            <span class="tag">Python</span>
+            <span class="tag">GPU Cloud</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="section-header">
+        <span class="section-tag">// 03. ACADEMIC BACKGROUND</span>
+        <h2 class="section-title">Education</h2>
+      </div>
+      <div class="edu-card interactive-card">
+        <div class="edu-header">
+          <h3>Borg Al Arab Technological University (BATU)</h3>
+          <span class="edu-date">2025 &ndash; Present</span>
+        </div>
+        <p class="edu-sub">B.Tech in Information Technology Engineering</p>
+        <p class="edu-desc">
+          Focusing on computer networks, operating systems, low-level programming in C/Python, embedded microcontroller architectures, and applied cybersecurity fundamentals.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-header">
+        <span class="section-tag">// 04. DIRECT CHANNELS</span>
+        <h2 class="section-title">Get In Touch</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card interactive-card" id="copy-email" data-email="mohamedmoatazelsaid@gmail.com">
+          <span class="contact-label">EMAIL // CLICK TO COPY</span>
+          <span class="contact-value">mohamedmoatazelsaid@gmail.com</span>
+          <span class="copy-hint" id="copy-status">Click to copy email address</span>
+        </div>
+
+        <a href="https://github.com/mhmd-moataaz" target="_blank" rel="noopener noreferrer" class="contact-card interactive-card">
+          <span class="contact-label">GITHUB // SOURCE CODE</span>
+          <span class="contact-value">github.com/mhmd-moataaz</span>
+          <span class="copy-hint">Explore repositories &amp; labs &rarr;</span>
+        </a>
+
+        <div class="contact-card interactive-card">
+          <span class="contact-label">LOCATION // BASE</span>
+          <span class="contact-value">Alexandria, Egypt</span>
+          <span class="copy-hint">Available for remote &amp; local opportunities</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Mohamed Moataz. Built with clean code &amp; zero bloat.</p>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Ambient Cursor Spotlight Follower
+    const cursorGlow = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+      cursorGlow.style.left = `${e.clientX}px`;
+      cursorGlow.style.top = `${e.clientY}px`;
+    });
+
+    // 2. Smooth 3D Tilt & Card Hover Spotlight Effect
+    const interactiveCards = document.querySelectorAll('.interactive-card');
+    interactiveCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        // Update inner spotlight coordinates
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+        // Calculate subtle 3D tilt angles
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -4; // max 4deg tilt
+        const rotateY = ((x - centerX) / centerX) * 4;
+
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    // 3. Magnetic Pull Effect on Hero Buttons
+    const magneticBtns = document.querySelectorAll('.magnetic-btn');
+    magneticBtns.forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        btn.style.transform = `translate(${x * 0.18}px, ${y * 0.25}px)`;
+      });
+
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0px, 0px)';
+      });
+    });
+
+    // 4. Project Category Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 5. Copy Email to Clipboard (with iframe-safe fallback)
+    const emailCard = document.getElementById('copy-email');
+    const copyStatus = document.getElementById('copy-status');
+
+    emailCard.addEventListener('click', () => {
+      const email = emailCard.getAttribute('data-email');
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        copyStatus.textContent = 'Copied to clipboard!';
+        copyStatus.style.color = '#00f5d4';
+        setTimeout(() => {
+          copyStatus.textContent = 'Click to copy email address';
+          copyStatus.style.color = '#64748b';
+        }, 2200);
+      } catch (err) {
+        copyStatus.textContent = 'Press Ctrl+C to copy';
+      }
+      document.body.removeChild(tempInput);
+    });
+  </script>
+</body>
+</html>
